@@ -1,23 +1,53 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { ContactSection } from "@/components/site/contact-section";
+import {
+  AboutSection,
+  FeaturedProjects,
+  Hero,
+  pickShowreel,
+  PortfolioSection,
+  Process,
+  Services,
+  Testimonials,
+  Ticker,
+} from "@/components/site/sections";
+import { useSite } from "@/hooks/use-site";
+import { getMedia } from "@/lib/site.functions";
+
+const TITLE = "Roumyaraj Chanda | Wedding, Concert & Brand Photography and Films";
+const DESCRIPTION =
+  "Photographer and videographer Roumyaraj Chanda creates wedding films, concert photography, promotional videos, portraits and music videos.";
+
 export const Route = createFileRoute("/")({
-  component: Index,
+  loader: () => getMedia({ data: { videosOnly: true } }),
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
+  const { settings } = useSite();
+  const videos = Route.useLoaderData();
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main>
+      <Hero showreel={pickShowreel(videos, settings?.showreel_url)} />
+      <Ticker />
+      <Services />
+      <PortfolioSection />
+      <AboutSection />
+      <Process />
+      <FeaturedProjects />
+      <Testimonials />
+      <ContactSection />
+    </main>
   );
 }
