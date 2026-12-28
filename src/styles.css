@@ -86,12 +86,12 @@
 
 :root {
   --royal: oklch(0.416 0.267 265.7);
-  --royal-deep: oklch(0.338 0.214 266.0);
-  --lime: oklch(0.928 0.230 124.0);
-  --charcoal: oklch(0.244 0.000 89.9);
-  --coal: oklch(0.289 0.000 89.9);
+  --royal-deep: oklch(0.338 0.214 266);
+  --lime: oklch(0.928 0.23 124);
+  --charcoal: oklch(0.244 0 89.9);
+  --coal: oklch(0.289 0 89.9);
   --paper: oklch(0.936 0.003 106.5);
-  --ink: oklch(0.200 0.000 89.9);
+  --ink: oklch(0.2 0 89.9);
   --chalk: oklch(1 0 0);
   --radius: 0.125rem;
   --background: oklch(1 0 0);

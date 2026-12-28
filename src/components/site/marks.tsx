@@ -3,14 +3,21 @@ import { cn } from "@/lib/utils";
 export function Spark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className={cn("size-5 shrink-0", className)}>
-      <path fill="currentColor" d="M12 0c.8 7.200 4.200 11 12 12-7.800 1-11.200 4.800-12 12-.8-7.200-4.200-11-12-12C7.800 11 11.200 7.200 12 0Z" />
+      <path
+        fill="currentColor"
+        d="M12 0c.8 7.200 4.200 11 12 12-7.800 1-11.200 4.800-12 12-.8-7.200-4.200-11-12-12C7.800 11 11.200 7.200 12 0Z"
+      />
     </svg>
   );
 }
 
 export function StudioMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={cn("size-9 shrink-0 text-lime", className)}>
+    <svg
+      viewBox="0 0 32 32"
+      aria-hidden="true"
+      className={cn("size-9 shrink-0 text-lime", className)}
+    >
       <path
         d="M2 11V2h9M21 2h9v9M30 21v9h-9M11 30H2v-9"
         fill="none"
@@ -35,7 +42,12 @@ export function WhatsappIcon({ className }: { className?: string }) {
 
 export function SectionTag({ children, className }: { children: string; className?: string }) {
   return (
-    <p className={cn("flex items-center gap-3 font-display text-sm uppercase tracking-wide", className)}>
+    <p
+      className={cn(
+        "flex items-center gap-3 font-display text-sm uppercase tracking-wide",
+        className,
+      )}
+    >
       <Spark className="text-lime" />
       {children}
     </p>

@@ -20,11 +20,20 @@ export const NAV = [
 
 export function Wordmark() {
   return (
-    <Link to="/" className="flex shrink-0 items-center gap-3 text-chalk" aria-label="Roumyaraj Chanda, home">
+    <Link
+      to="/"
+      className="flex shrink-0 items-center gap-3 text-chalk"
+      aria-label="Roumyaraj Chanda, home"
+    >
       <StudioMark />
       <span className="leading-none">
-        <span className="block font-display text-xl uppercase leading-none tracking-wide">Roumyaraj</span>
-        <span className="mt-1 flex justify-between font-display text-xs uppercase leading-none" aria-hidden="true">
+        <span className="block font-display text-xl uppercase leading-none tracking-wide">
+          Roumyaraj
+        </span>
+        <span
+          className="mt-1 flex justify-between font-display text-xs uppercase leading-none"
+          aria-hidden="true"
+        >
           {"CHANDA".split("").map((letter, i) => (
             <span key={i}>{letter}</span>
           ))}
@@ -81,7 +90,9 @@ export function SiteHeader() {
               </span>
               <span className="hidden leading-tight 2xl:block">
                 <span className="block text-xs">WhatsApp</span>
-                <span className="font-display text-sm tracking-wide">{formatPhone(settings.whatsapp)}</span>
+                <span className="font-display text-sm tracking-wide">
+                  {formatPhone(settings.whatsapp)}
+                </span>
               </span>
             </a>
           )}
@@ -90,7 +101,12 @@ export function SiteHeader() {
           </Button>
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="onDark" size="icon" className="size-11 rounded-none lg:hidden" aria-label="Open menu">
+              <Button
+                variant="onDark"
+                size="icon"
+                className="size-11 rounded-none lg:hidden"
+                aria-label="Open menu"
+              >
                 <Menu />
               </Button>
             </SheetTrigger>
@@ -102,7 +118,12 @@ export function SiteHeader() {
               <SheetTitle className="sr-only">Menu</SheetTitle>
               <div className="flex justify-end">
                 <SheetClose asChild>
-                  <Button variant="onDark" size="icon" className="size-11 rounded-none" aria-label="Close menu">
+                  <Button
+                    variant="onDark"
+                    size="icon"
+                    className="size-11 rounded-none"
+                    aria-label="Close menu"
+                  >
                     <X />
                   </Button>
                 </SheetClose>

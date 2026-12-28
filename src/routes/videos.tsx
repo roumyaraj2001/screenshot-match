@@ -36,14 +36,23 @@ function Videos() {
   const { category } = Route.useSearch();
   const { categories } = useSite();
   const active = categories.find((c) => c.slug === category);
-  const items = useMemo(() => (active ? all.filter((v) => v.category_id === active.id) : all), [all, active]);
+  const items = useMemo(
+    () => (active ? all.filter((v) => v.category_id === active.id) : all),
+    [all, active],
+  );
   const withVideos = categories.filter((c) => all.some((v) => v.category_id === c.id));
   const tone = (on: boolean) =>
-    cn(chip, on ? "border-royal bg-royal text-chalk" : "border-ink/25 hover:border-royal hover:text-royal");
+    cn(
+      chip,
+      on ? "border-royal bg-royal text-chalk" : "border-ink/25 hover:border-royal hover:text-royal",
+    );
 
   return (
     <main>
-      <PageBand title="Videos" text="Press play. Wedding films, promos, aftermovies and creative work, all in one screening room." />
+      <PageBand
+        title="Videos"
+        text="Press play. Wedding films, promos, aftermovies and creative work, all in one screening room."
+      />
       <section className="bg-background py-12 lg:py-16">
         <div className="shell">
           <nav aria-label="Filter videos" className="mb-8 flex flex-wrap gap-2">
@@ -51,12 +60,21 @@ function Videos() {
               All films
             </Link>
             {withVideos.map((c) => (
-              <Link key={c.id} to="/videos" search={{ category: c.slug }} className={tone(active?.id === c.id)}>
+              <Link
+                key={c.id}
+                to="/videos"
+                search={{ category: c.slug }}
+                className={tone(active?.id === c.id)}
+              >
                 {c.title}
               </Link>
             ))}
           </nav>
-          <Gallery key={active?.id ?? "all"} items={items} emptyText="New films are on their way." />
+          <Gallery
+            key={active?.id ?? "all"}
+            items={items}
+            emptyText="New films are on their way."
+          />
         </div>
       </section>
     </main>

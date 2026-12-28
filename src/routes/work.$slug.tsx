@@ -8,16 +8,27 @@ import { getMedia, getSite } from "@/lib/site.functions";
 
 export const Route = createFileRoute("/work/$slug")({
   loader: async ({ params }) => {
-    const [site, media] = await Promise.all([getSite(), getMedia({ data: { project: params.slug } })]);
+    const [site, media] = await Promise.all([
+      getSite(),
+      getMedia({ data: { project: params.slug } }),
+    ]);
     const project = site.projects.find((p) => p.slug === params.slug);
     if (!project) throw notFound();
-    return { project, category: site.categories.find((c) => c.id === project.category_id) ?? null, media };
+    return {
+      project,
+      category: site.categories.find((c) => c.id === project.category_id) ?? null,
+      media,
+    };
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: "Project | Roumyaraj Chanda" }, { name: "robots", content: "noindex" }] };
+    if (!loaderData)
+      return {
+        meta: [{ title: "Project | Roumyaraj Chanda" }, { name: "robots", content: "noindex" }],
+      };
     const title = `${loaderData.project.title} | Roumyaraj Chanda`;
     const description =
-      loaderData.project.description || `${loaderData.project.title}, a project by Roumyaraj Chanda.`;
+      loaderData.project.description ||
+      `${loaderData.project.title}, a project by Roumyaraj Chanda.`;
     return {
       meta: [
         { title },
@@ -61,7 +72,9 @@ function ProjectPage() {
                 <ArrowLeft className="size-4 text-lime" /> {category.title}
               </Link>
             )}
-            <h1 className="display mt-3 text-6xl leading-[1.120] text-lime sm:text-7xl lg:text-8xl">{project.title}</h1>
+            <h1 className="display mt-3 text-6xl leading-[1.120] text-lime sm:text-7xl lg:text-8xl">
+              {project.title}
+            </h1>
           </div>
           <div>
             <p className="font-display text-xl">{project.year}</p>
@@ -84,7 +97,11 @@ function ProjectPage() {
       <section className="bg-background py-12 lg:py-16">
         <div className="shell">
           <h2 className="sr-only">Photographs and films</h2>
-          <Gallery key={project.id} items={media} emptyText="Photographs and films from this project are on their way." />
+          <Gallery
+            key={project.id}
+            items={media}
+            emptyText="Photographs and films from this project are on their way."
+          />
         </div>
       </section>
       {next && (

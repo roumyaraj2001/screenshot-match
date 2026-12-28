@@ -9,8 +9,16 @@ export function SocialLinks({ className }: { className?: string }) {
   if (!settings) return null;
   const handle = (url: string) => url.replace(/\/+$/, "").split("/").pop() ?? "";
   const links = [
-    { url: settings.instagram_url, label: `Instagram @${handle(settings.instagram_url)}`, Icon: Instagram },
-    { url: settings.instagram_url_2, label: `Instagram @${handle(settings.instagram_url_2)}`, Icon: Instagram },
+    {
+      url: settings.instagram_url,
+      label: `Instagram @${handle(settings.instagram_url)}`,
+      Icon: Instagram,
+    },
+    {
+      url: settings.instagram_url_2,
+      label: `Instagram @${handle(settings.instagram_url_2)}`,
+      Icon: Instagram,
+    },
     { url: settings.facebook_url, label: "Facebook", Icon: Facebook },
     { url: settings.youtube_url, label: "YouTube", Icon: Youtube },
   ].flatMap((link) => {

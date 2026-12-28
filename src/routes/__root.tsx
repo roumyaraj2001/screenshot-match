@@ -90,10 +90,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Roumyaraj Chanda | Photography & Films" },
-      { name: "description", content: "Weddings, concerts, brand films and portraits by photographer and videographer Roumyaraj Chanda." },
+      {
+        name: "description",
+        content:
+          "Weddings, concerts, brand films and portraits by photographer and videographer Roumyaraj Chanda.",
+      },
       { name: "author", content: "Roumyaraj Chanda" },
       { property: "og:title", content: "Roumyaraj Chanda | Photography & Films" },
-      { property: "og:description", content: "Weddings, concerts, brand films and portraits by photographer and videographer Roumyaraj Chanda." },
+      {
+        property: "og:description",
+        content:
+          "Weddings, concerts, brand films and portraits by photographer and videographer Roumyaraj Chanda.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

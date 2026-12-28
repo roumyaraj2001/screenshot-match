@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project decisions
+
+- Uploaded media lives in the private `media` storage bucket and is served by `/api/public/media/$`, which checks `is_public_media` first. Why: the workspace blocks public buckets, and hidden projects must stay hidden.
+- Site content is edited from the browser under owner-only RLS (`has_role(..., 'admin')`); owner access is granted only by a one-time setup code. Why: no open sign-up path to ownership.
+- Public pages read content through `src/lib/site.functions.ts`; root loader data is shared with `useSite()`. Why: server-rendered galleries, one read for every page.

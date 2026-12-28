@@ -12,13 +12,19 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/portfolio/$slug")({
   validateSearch: z.object({ show: z.string().optional().catch(undefined) }),
   loader: async ({ params }) => {
-    const [site, media] = await Promise.all([getSite(), getMedia({ data: { category: params.slug } })]);
+    const [site, media] = await Promise.all([
+      getSite(),
+      getMedia({ data: { category: params.slug } }),
+    ]);
     const category = site.categories.find((c) => c.slug === params.slug);
     if (!category) throw notFound();
     return { category, media };
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: "Portfolio | Roumyaraj Chanda" }, { name: "robots", content: "noindex" }] };
+    if (!loaderData)
+      return {
+        meta: [{ title: "Portfolio | Roumyaraj Chanda" }, { name: "robots", content: "noindex" }],
+      };
     const { category } = loaderData;
     const title = `${category.title} | Roumyaraj Chanda`;
     const description = category.description || `${category.title} by Roumyaraj Chanda.`;
@@ -121,7 +127,11 @@ function CategoryPage() {
               </nav>
             )}
           </div>
-          <Gallery key={`${category.id}-${mode ?? "all"}`} items={items} emptyText="New work is on its way to this gallery." />
+          <Gallery
+            key={`${category.id}-${mode ?? "all"}`}
+            items={items}
+            emptyText="New work is on its way to this gallery."
+          />
         </div>
       </section>
 
@@ -133,7 +143,8 @@ function CategoryPage() {
             className="group flex flex-col justify-between gap-8 bg-charcoal p-8 transition-colors hover:bg-ink lg:p-12"
           >
             <span className="flex items-center gap-3 text-sm">
-              <ArrowLeft className="size-5 text-lime transition-transform group-hover:-translate-x-1" /> Previous gallery
+              <ArrowLeft className="size-5 text-lime transition-transform group-hover:-translate-x-1" />{" "}
+              Previous gallery
             </span>
             <span className="display text-3xl lg:text-5xl">{previous.title}</span>
           </Link>
@@ -143,7 +154,8 @@ function CategoryPage() {
             className="group flex flex-col justify-between gap-8 bg-royal p-8 transition-colors hover:bg-royal-deep md:items-end md:text-right lg:p-12"
           >
             <span className="flex items-center gap-3 text-sm">
-              Next gallery <ArrowRight className="size-5 text-lime transition-transform group-hover:translate-x-1" />
+              Next gallery{" "}
+              <ArrowRight className="size-5 text-lime transition-transform group-hover:translate-x-1" />
             </span>
             <span className="display text-3xl lg:text-5xl">{next.title}</span>
           </Link>

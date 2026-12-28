@@ -3,16 +3,40 @@ import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import type { Category, Project } from "@/lib/site.functions";
 import { discardFiles } from "@/lib/studio-upload";
-import { ConfirmDelete, failed, ImageField, ListState, PanelTitle, StudioField, StudioImage, useCategories, useProjects, useRefresh } from "./shared";
+import {
+  ConfirmDelete,
+  failed,
+  ImageField,
+  ListState,
+  PanelTitle,
+  StudioField,
+  StudioImage,
+  useCategories,
+  useProjects,
+  useRefresh,
+} from "./shared";
 
 type Draft = Omit<Project, "id" | "created_at" | "slug"> & { id: string | null; slug: string };
 
@@ -68,7 +92,11 @@ export function ProjectsPanel() {
           </Button>
         }
       />
-      <ListState loading={projects.isPending} error={projects.isError} empty={projects.isSuccess && rows.length === 0 ? "No projects yet." : null} />
+      <ListState
+        loading={projects.isPending}
+        error={projects.isError}
+        empty={projects.isSuccess && rows.length === 0 ? "No projects yet." : null}
+      />
       <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {rows.map((project) => (
           <li key={project.id} className="bg-background">
@@ -108,13 +136,26 @@ export function ProjectsPanel() {
         ))}
       </ul>
       {draft && (
-        <ProjectForm key={draft.id ?? "new"} initial={draft} categories={categories.data ?? []} onClose={() => setDraft(null)} />
+        <ProjectForm
+          key={draft.id ?? "new"}
+          initial={draft}
+          categories={categories.data ?? []}
+          onClose={() => setDraft(null)}
+        />
       )}
     </section>
   );
 }
 
-function ProjectForm({ initial, categories, onClose }: { initial: Draft; categories: Category[]; onClose: () => void }) {
+function ProjectForm({
+  initial,
+  categories,
+  onClose,
+}: {
+  initial: Draft;
+  categories: Category[];
+  onClose: () => void;
+}) {
   const refresh = useRefresh();
   const [draft, setDraft] = useState(initial);
   const [saving, setSaving] = useState(false);
@@ -139,11 +180,17 @@ function ProjectForm({ initial, categories, onClose }: { initial: Draft; categor
       failedToSave = !!error;
       // Keep a project's work in the same category as the project itself.
       if (!error && draft.category_id !== initial.category_id) {
-        const moved = await supabase.from("media_items").update({ category_id: draft.category_id }).eq("project_id", draft.id);
-        if (moved.error) toast.error("The project moved, but its photos and videos did not. Save again to retry.");
+        const moved = await supabase
+          .from("media_items")
+          .update({ category_id: draft.category_id })
+          .eq("project_id", draft.id);
+        if (moved.error)
+          toast.error("The project moved, but its photos and videos did not. Save again to retry.");
       }
     } else {
-      const { error } = await supabase.from("projects").insert({ ...values, slug: slugify(values.title) });
+      const { error } = await supabase
+        .from("projects")
+        .insert({ ...values, slug: slugify(values.title) });
       failedToSave = !!error;
     }
     setSaving(false);
@@ -160,16 +207,31 @@ function ProjectForm({ initial, categories, onClose }: { initial: Draft; categor
         <form onSubmit={save} className="grid gap-5">
           <DialogHeader>
             <DialogTitle>{draft.id ? "Edit project" : "New project"}</DialogTitle>
-            <DialogDescription>After saving, add its photos and videos in Photos &amp; videos.</DialogDescription>
+            <DialogDescription>
+              After saving, add its photos and videos in Photos &amp; videos.
+            </DialogDescription>
           </DialogHeader>
           <div className="grid gap-5 sm:grid-cols-2">
-            <ImageField label="Cover photo" value={draft.cover_url} onChange={(cover_url) => patch({ cover_url })} />
+            <ImageField
+              label="Cover photo"
+              value={draft.cover_url}
+              onChange={(cover_url) => patch({ cover_url })}
+            />
             <div className="grid content-start gap-4">
               <StudioField id="project-title" label="Project name">
-                <Input id="project-title" required maxLength={120} value={draft.title} onChange={(e) => patch({ title: e.target.value })} />
+                <Input
+                  id="project-title"
+                  required
+                  maxLength={120}
+                  value={draft.title}
+                  onChange={(e) => patch({ title: e.target.value })}
+                />
               </StudioField>
               <StudioField id="project-category" label="Category">
-                <Select value={draft.category_id} onValueChange={(category_id) => patch({ category_id })}>
+                <Select
+                  value={draft.category_id}
+                  onValueChange={(category_id) => patch({ category_id })}
+                >
                   <SelectTrigger id="project-category">
                     <SelectValue />
                   </SelectTrigger>
@@ -183,20 +245,41 @@ function ProjectForm({ initial, categories, onClose }: { initial: Draft; categor
                 </Select>
               </StudioField>
               <StudioField id="project-year" label="Year">
-                <Input id="project-year" type="number" min={1990} max={2100} required value={draft.year || ""} onChange={(e) => patch({ year: Number(e.target.value) })} />
+                <Input
+                  id="project-year"
+                  type="number"
+                  min={1990}
+                  max={2100}
+                  required
+                  value={draft.year || ""}
+                  onChange={(e) => patch({ year: Number(e.target.value) })}
+                />
               </StudioField>
             </div>
           </div>
           <StudioField id="project-description" label="Description (optional)">
-            <Textarea id="project-description" rows={3} value={draft.description} onChange={(e) => patch({ description: e.target.value })} />
+            <Textarea
+              id="project-description"
+              rows={3}
+              value={draft.description}
+              onChange={(e) => patch({ description: e.target.value })}
+            />
           </StudioField>
           <div className="flex flex-wrap gap-8">
             <div className="flex items-center gap-3">
-              <Switch id="project-featured" checked={draft.featured} onCheckedChange={(featured) => patch({ featured })} />
+              <Switch
+                id="project-featured"
+                checked={draft.featured}
+                onCheckedChange={(featured) => patch({ featured })}
+              />
               <Label htmlFor="project-featured">Feature on home page</Label>
             </div>
             <div className="flex items-center gap-3">
-              <Switch id="project-published" checked={draft.published} onCheckedChange={(published) => patch({ published })} />
+              <Switch
+                id="project-published"
+                checked={draft.published}
+                onCheckedChange={(published) => patch({ published })}
+              />
               <Label htmlFor="project-published">Visible on website</Label>
             </div>
           </div>

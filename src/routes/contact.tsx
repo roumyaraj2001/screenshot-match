@@ -3,7 +3,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ContactSection } from "@/components/site/contact-section";
 
 const TITLE = "Contact Roumyaraj Chanda | Book a Photographer or Videographer";
-const DESCRIPTION = "Tell Roumyaraj Chanda about your wedding, event, brand campaign or creative project, by form or on WhatsApp.";
+const DESCRIPTION =
+  "Tell Roumyaraj Chanda about your wedding, event, brand campaign or creative project, by form or on WhatsApp.";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({

@@ -59,13 +59,27 @@ export function EnquiriesPanel() {
       <ListState
         loading={list.isPending}
         error={list.isError}
-        empty={list.isSuccess && rows.length === 0 ? (archived ? "The archive is empty." : "No enquiries yet.") : null}
+        empty={
+          list.isSuccess && rows.length === 0
+            ? archived
+              ? "The archive is empty."
+              : "No enquiries yet."
+            : null
+        }
       />
       <ul className="grid gap-4">
         {rows.map((row) => {
-          const chat = row.phone ? whatsappLink(row.phone, `Hi ${row.name}, thank you for your enquiry.`) : null;
+          const chat = row.phone
+            ? whatsappLink(row.phone, `Hi ${row.name}, thank you for your enquiry.`)
+            : null;
           return (
-            <li key={row.id} className={cn("border-l-4 bg-background p-5", row.status === "new" ? "border-royal" : "border-border")}>
+            <li
+              key={row.id}
+              className={cn(
+                "border-l-4 bg-background p-5",
+                row.status === "new" ? "border-royal" : "border-border",
+              )}
+            >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <h3 className="font-display text-xl uppercase">{row.name}</h3>
@@ -74,9 +88,13 @@ export function EnquiriesPanel() {
                     {row.event_date && `, ${format(parseISO(row.event_date), "d MMM yyyy")}`}
                   </p>
                 </div>
-                <time className="text-xs text-muted-foreground">{format(parseISO(row.created_at), "d MMM yyyy, HH:mm")}</time>
+                <time className="text-xs text-muted-foreground">
+                  {format(parseISO(row.created_at), "d MMM yyyy, HH:mm")}
+                </time>
               </div>
-              <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-relaxed">{row.message}</p>
+              <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-relaxed">
+                {row.message}
+              </p>
               <p className="mt-3 break-words text-sm">
                 {row.email}
                 {row.phone && `, ${row.phone}`}
@@ -95,14 +113,26 @@ export function EnquiriesPanel() {
                   </Button>
                 )}
                 {row.status === "new" && (
-                  <Button size="sm" variant="outline" onClick={() => void setStatus(row.id, "read")}>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => void setStatus(row.id, "read")}
+                  >
                     <MailOpen /> Mark read
                   </Button>
                 )}
-                <Button size="sm" variant="outline" onClick={() => void setStatus(row.id, archived ? "read" : "archived")}>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => void setStatus(row.id, archived ? "read" : "archived")}
+                >
                   <Archive /> {archived ? "Move to inbox" : "Archive"}
                 </Button>
-                <ConfirmDelete title="Delete this enquiry?" text={`The message from ${row.name} will be gone for good.`} onConfirm={() => void remove(row.id)}>
+                <ConfirmDelete
+                  title="Delete this enquiry?"
+                  text={`The message from ${row.name} will be gone for good.`}
+                  onConfirm={() => void remove(row.id)}
+                >
                   <Button size="sm" variant="ghost">
                     <Trash2 /> Delete
                   </Button>

@@ -50,7 +50,11 @@ export const getMedia = createServerFn({ method: "GET" })
     let categoryId: string | undefined;
     let projectId: string | undefined;
     if (data.category !== undefined) {
-      const found = await db.from("categories").select("id").eq("slug", data.category).maybeSingle();
+      const found = await db
+        .from("categories")
+        .select("id")
+        .eq("slug", data.category)
+        .maybeSingle();
       if (!found.data) return [];
       categoryId = found.data.id;
     }

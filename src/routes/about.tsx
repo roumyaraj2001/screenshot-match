@@ -4,7 +4,8 @@ import { ContactSection } from "@/components/site/contact-section";
 import { AboutSection, Process, Testimonials } from "@/components/site/sections";
 
 const TITLE = "About Roumyaraj Chanda | Photographer & Videographer";
-const DESCRIPTION = "Meet Roumyaraj Chanda, a photographer and videographer telling the stories of weddings, concerts, brands and people.";
+const DESCRIPTION =
+  "Meet Roumyaraj Chanda, a photographer and videographer telling the stories of weddings, concerts, brands and people.";
 
 export const Route = createFileRoute("/about")({
   head: () => ({

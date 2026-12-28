@@ -6,7 +6,10 @@ import { Button } from "@/components/ui/button";
 import type { MediaItem } from "@/lib/site.functions";
 import { embedUrl } from "@/lib/links";
 
-export type LightboxItem = Pick<MediaItem, "id" | "kind" | "title" | "description" | "url" | "poster_url">;
+export type LightboxItem = Pick<
+  MediaItem,
+  "id" | "kind" | "title" | "description" | "url" | "poster_url"
+>;
 
 interface LightboxProps {
   items: LightboxItem[];
@@ -34,9 +37,12 @@ export function Lightbox({ items, index, onIndexChange }: LightboxProps) {
   const embed = item?.kind === "video" ? embedUrl(item.url) : null;
 
   return (
-    <DialogPrimitive.Root open={item !== undefined} onOpenChange={(open) => !open && onIndexChange(null)}>
+    <DialogPrimitive.Root
+      open={item !== undefined}
+      onOpenChange={(open) => !open && onIndexChange(null)}
+    >
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-ink/95 data-[state=open]:animate-in data-[state=open]:fade-in" />
+        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-ink data-[state=open]:animate-in data-[state=open]:fade-in" />
         <DialogPrimitive.Content
           aria-describedby={undefined}
           className="fixed inset-0 z-50 grid grid-rows-[auto_minmax(0,1fr)_auto] text-chalk outline-hidden"
@@ -46,7 +52,8 @@ export function Lightbox({ items, index, onIndexChange }: LightboxProps) {
             if (event.key === "ArrowLeft") step(-1);
           }}
           onTouchStart={(event) => {
-            touchX.current = event.touches.length === 1 ? (event.touches[0]?.clientX ?? null) : null;
+            touchX.current =
+              event.touches.length === 1 ? (event.touches[0]?.clientX ?? null) : null;
           }}
           onTouchEnd={(event) => {
             const start = touchX.current;
@@ -61,7 +68,12 @@ export function Lightbox({ items, index, onIndexChange }: LightboxProps) {
               {index !== null ? `${index + 1} / ${items.length}` : ""}
             </p>
             <DialogPrimitive.Close asChild>
-              <Button variant="onDark" size="icon" className="size-11 rounded-none" aria-label="Close">
+              <Button
+                variant="onDark"
+                size="icon"
+                className="size-11 rounded-none"
+                aria-label="Close"
+              >
                 <X />
               </Button>
             </DialogPrimitive.Close>
@@ -113,7 +125,9 @@ export function Lightbox({ items, index, onIndexChange }: LightboxProps) {
                 {item?.title || (item?.kind === "video" ? "Film" : "Photograph")}
               </DialogPrimitive.Title>
               {item?.description && (
-                <p className="mx-auto mt-1 line-clamp-3 max-w-2xl text-sm text-chalk/80">{item.description}</p>
+                <p className="mx-auto mt-1 line-clamp-3 max-w-2xl text-sm text-chalk/80">
+                  {item.description}
+                </p>
               )}
             </div>
             <Button

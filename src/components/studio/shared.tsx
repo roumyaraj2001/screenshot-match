@@ -26,7 +26,10 @@ export function useRefresh() {
   const queryClient = useQueryClient();
   const router = useRouter();
   return useCallback(async () => {
-    await Promise.all([queryClient.invalidateQueries({ queryKey: ["studio"] }), router.invalidate()]);
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ["studio"] }),
+      router.invalidate(),
+    ]);
   }, [queryClient, router]);
 }
 
@@ -34,7 +37,11 @@ export function useCategories() {
   return useQuery({
     queryKey: ["studio", "categories"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("categories").select("*").order("sort_order").order("id");
+      const { data, error } = await supabase
+        .from("categories")
+        .select("*")
+        .order("sort_order")
+        .order("id");
       if (error) throw error;
       return data;
     },
@@ -45,7 +52,11 @@ export function useProjects() {
   return useQuery({
     queryKey: ["studio", "projects"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("projects").select("*").order("sort_order").order("id");
+      const { data, error } = await supabase
+        .from("projects")
+        .select("*")
+        .order("sort_order")
+        .order("id");
       if (error) throw error;
       return data;
     },
@@ -56,7 +67,15 @@ export function failed(message: string) {
   toast.error(message, { description: "Nothing was changed. Please try again." });
 }
 
-export function ListState({ loading, error, empty }: { loading: boolean; error: boolean; empty: string | null }) {
+export function ListState({
+  loading,
+  error,
+  empty,
+}: {
+  loading: boolean;
+  error: boolean;
+  empty: string | null;
+}) {
   if (loading) {
     return (
       <p className="flex items-center justify-center gap-3 py-20 text-muted-foreground">
@@ -64,8 +83,18 @@ export function ListState({ loading, error, empty }: { loading: boolean; error: 
       </p>
     );
   }
-  if (error) return <p className="border border-border bg-background p-10 text-center">This list could not be loaded. Reload the page to try again.</p>;
-  if (empty) return <p className="border border-border bg-background p-10 text-center text-muted-foreground">{empty}</p>;
+  if (error)
+    return (
+      <p className="border border-border bg-background p-10 text-center">
+        This list could not be loaded. Reload the page to try again.
+      </p>
+    );
+  if (empty)
+    return (
+      <p className="border border-border bg-background p-10 text-center text-muted-foreground">
+        {empty}
+      </p>
+    );
   return null;
 }
 
@@ -84,7 +113,17 @@ export function StudioImage({ src, className }: { src: string | null; className?
   );
 }
 
-export function StudioField({ id, label, hint, children }: { id: string; label: string; hint?: string; children: ReactNode }) {
+export function StudioField({
+  id,
+  label,
+  hint,
+  children,
+}: {
+  id: string;
+  label: string;
+  hint?: string;
+  children: ReactNode;
+}) {
   return (
     <div className="grid content-start gap-2">
       <Label htmlFor={id}>{label}</Label>
@@ -132,15 +171,34 @@ export function ImageField({
         className="hidden"
         onChange={(e) => void choose(e.target.files?.[0])}
       />
-      <Button type="button" variant="outline" disabled={progress !== null} onClick={() => input.current?.click()}>
+      <Button
+        type="button"
+        variant="outline"
+        disabled={progress !== null}
+        onClick={() => input.current?.click()}
+      >
         {progress !== null ? <LoaderCircle className="animate-spin" /> : <ImageUp />}
-        {progress !== null ? `Uploading ${Math.round(progress * 100)}%` : value ? "Replace photo" : "Upload photo"}
+        {progress !== null
+          ? `Uploading ${Math.round(progress * 100)}%`
+          : value
+            ? "Replace photo"
+            : "Upload photo"}
       </Button>
     </div>
   );
 }
 
-export function ConfirmDelete({ title, text, onConfirm, children }: { title: string; text: string; onConfirm: () => void; children: ReactNode }) {
+export function ConfirmDelete({
+  title,
+  text,
+  onConfirm,
+  children,
+}: {
+  title: string;
+  text: string;
+  onConfirm: () => void;
+  children: ReactNode;
+}) {
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>{children}</AlertDialogTrigger>
@@ -151,7 +209,10 @@ export function ConfirmDelete({ title, text, onConfirm, children }: { title: str
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Keep it</AlertDialogCancel>
-          <AlertDialogAction className="bg-destructive text-destructive-foreground hover:bg-destructive/90" onClick={onConfirm}>
+          <AlertDialogAction
+            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            onClick={onConfirm}
+          >
             Delete
           </AlertDialogAction>
         </AlertDialogFooter>
@@ -160,7 +221,15 @@ export function ConfirmDelete({ title, text, onConfirm, children }: { title: str
   );
 }
 
-export function PanelTitle({ title, text, action }: { title: string; text: string; action?: ReactNode }) {
+export function PanelTitle({
+  title,
+  text,
+  action,
+}: {
+  title: string;
+  text: string;
+  action?: ReactNode;
+}) {
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>

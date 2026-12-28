@@ -5,7 +5,11 @@ import { useState, type FormEvent } from "react";
 import { z } from "zod";
 
 import { StudioMark } from "@/components/site/marks";
-import { CategoriesPanel, SettingsPanel, TestimonialsPanel } from "@/components/studio/content-panels";
+import {
+  CategoriesPanel,
+  SettingsPanel,
+  TestimonialsPanel,
+} from "@/components/studio/content-panels";
 import { EnquiriesPanel } from "@/components/studio/enquiries-panel";
 import { MediaPanel } from "@/components/studio/media-panel";
 import { ProjectsPanel } from "@/components/studio/projects-panel";
@@ -28,7 +32,10 @@ export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
     meta: [
       { title: "Studio manager | Roumyaraj Chanda" },
-      { name: "description", content: "Manage portfolio photographs, films, projects and enquiries." },
+      {
+        name: "description",
+        content: "Manage portfolio photographs, films, projects and enquiries.",
+      },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -43,7 +50,12 @@ function Studio() {
   const owner = useQuery({
     queryKey: ["studio", "owner", user.id],
     queryFn: async () => {
-      const { data, error } = await supabase.from("user_roles").select("id").eq("user_id", user.id).eq("role", "admin").maybeSingle();
+      const { data, error } = await supabase
+        .from("user_roles")
+        .select("id")
+        .eq("user_id", user.id)
+        .eq("role", "admin")
+        .maybeSingle();
       if (error) throw error;
       return data !== null;
     },
@@ -84,8 +96,9 @@ function Studio() {
                   key={t.key}
                   to="/admin"
                   search={{ tab: t.key }}
-                  aria-current={t.key === active.key ? "page" : undefined}
-                  className="flex min-h-12 items-center whitespace-nowrap px-4 font-display text-sm uppercase tracking-wide hover:text-lime aria-[current=page]:bg-lime aria-[current=page]:text-ink"
+                  activeOptions={{ exact: true, includeSearch: true }}
+                  data-current={t.key === active.key}
+                  className="flex min-h-12 items-center whitespace-nowrap px-4 font-display text-sm uppercase tracking-wide hover:text-lime data-[current=true]:bg-lime data-[current=true]:text-ink"
                 >
                   {t.label}
                 </Link>
@@ -95,7 +108,13 @@ function Studio() {
         )}
       </header>
       <main className="shell py-10">
-        {owner.data ? <active.Panel key={active.key} /> : owner.data === false ? <ClaimForm /> : <ListState loading={owner.isPending} error={owner.isError} empty={null} />}
+        {owner.data ? (
+          <active.Panel key={active.key} />
+        ) : owner.data === false ? (
+          <ClaimForm />
+        ) : (
+          <ListState loading={owner.isPending} error={owner.isError} empty={null} />
+        )}
       </main>
     </div>
   );
@@ -120,9 +139,17 @@ function ClaimForm() {
   return (
     <form onSubmit={submit} className="mx-auto my-10 grid max-w-md gap-5 bg-background p-8">
       <h2 className="display text-4xl">Unlock your studio</h2>
-      <p className="text-sm text-muted-foreground">Enter your one-time setup code to make this account the owner. You only do this once.</p>
+      <p className="text-sm text-muted-foreground">
+        Enter your one-time setup code to make this account the owner. You only do this once.
+      </p>
       <StudioField id="setup-code" label="Setup code">
-        <Input id="setup-code" required autoComplete="off" value={code} onChange={(e) => setCode(e.target.value)} />
+        <Input
+          id="setup-code"
+          required
+          autoComplete="off"
+          value={code}
+          onChange={(e) => setCode(e.target.value)}
+        />
       </StudioField>
       {error && (
         <p role="alert" className="text-sm text-destructive">

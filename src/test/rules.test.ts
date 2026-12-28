@@ -3,7 +3,15 @@ import { describe, expect, it } from "vitest";
 import { enquirySchema } from "@/lib/enquiry";
 import { embedUrl, whatsappLink } from "@/lib/links";
 
-const valid = { name: "Asha Das", email: "asha@example.com", phone: "", projectType: "Concert coverage", eventDate: "", message: "A concert in March", website: "" };
+const valid = {
+  name: "Asha Das",
+  email: "asha@example.com",
+  phone: "",
+  projectType: "Concert coverage",
+  eventDate: "",
+  message: "A concert in March",
+  website: "",
+};
 
 describe("site rules", () => {
   it("sends WhatsApp chats to the studio's Indian number", () => {

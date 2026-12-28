@@ -1,5 +1,17 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Aperture, Camera, CircleArrowRight, Clapperboard, Film, Music, Pause, Play, Sparkles, Users } from "lucide-react";
+import {
+  ArrowUpRight,
+  Aperture,
+  Camera,
+  CircleArrowRight,
+  Clapperboard,
+  Film,
+  Music,
+  Pause,
+  Play,
+  Sparkles,
+  Users,
+} from "lucide-react";
 import { useState, type CSSProperties } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -18,14 +30,12 @@ const TICKER = [
   "Creative production",
 ];
 
-function HeroLines({ outline = false }: { outline?: boolean }) {
+function HeroLines() {
   return (
     <>
       <span className="block text-(length:--hero-big)">Capturing</span>
       <span className="block text-(length:--hero-big)">Moments.</span>
-      <span className={cn("block whitespace-nowrap text-(length:--hero-small)", outline && "pt-0")}>
-        Creating Stories.
-      </span>
+      <span className="block whitespace-nowrap text-(length:--hero-small)">Creating Stories.</span>
     </>
   );
 }
@@ -45,15 +55,18 @@ export function Hero({ showreel }: { showreel: LightboxItem | null }) {
       className="relative isolate overflow-hidden bg-royal pb-24 text-chalk lg:min-h-[min(54rem,calc(100svh_-_5rem))] lg:pb-28"
       style={
         {
-          "--hero-big": "clamp(4.5rem, min(13vw, 23svh), 13.5rem)",
-          "--hero-small": "clamp(2.45rem, min(7.300vw, 12.900svh), 7.600rem)",
+          "--hero-big": "clamp(4.5rem, min(11.8vw, 19svh), 12.5rem)",
+          "--hero-small": "clamp(2.45rem, min(6.7vw, 10.8svh), 7.1rem)",
         } as CSSProperties
       }
     >
       <div className="shell relative grid gap-10 pt-8 lg:grid-cols-[9rem_minmax(0,1fr)] lg:gap-10 lg:pt-10">
         <dl className="order-2 grid grid-cols-3 gap-4 lg:order-1 lg:block lg:space-y-7 lg:pt-8">
           {stats.map((stat) => (
-            <div key={stat.label} className="flex flex-col-reverse border-chalk/40 lg:border-b lg:pb-5">
+            <div
+              key={stat.label}
+              className="flex flex-col-reverse border-chalk/40 lg:border-b lg:pb-5"
+            >
               <dt className="mt-1 font-display text-xs uppercase tracking-wide">{stat.label}</dt>
               <dd className="font-display text-4xl tracking-wide lg:text-5xl">
                 {stat.value?.replace(/\+$/, "")}
@@ -68,7 +81,9 @@ export function Hero({ showreel }: { showreel: LightboxItem | null }) {
             <HeroLines />
           </h1>
           <div className="relative z-20 mt-6 max-w-md lg:mt-7">
-            <p className="font-display text-lg uppercase tracking-wide">Professional Photography &amp; Videography</p>
+            <p className="font-display text-lg uppercase tracking-wide">
+              Professional Photography &amp; Videography
+            </p>
             <p className="mt-2 text-base leading-relaxed text-chalk/90">
               Turning real moments into timeless memories and powerful visual stories.
             </p>
@@ -92,7 +107,7 @@ export function Hero({ showreel }: { showreel: LightboxItem | null }) {
         >
           <div />
           <div className={cn(headline, "stroke-lime")}>
-            <HeroLines outline />
+            <HeroLines />
           </div>
         </div>
       </div>
@@ -104,7 +119,7 @@ export function Hero({ showreel }: { showreel: LightboxItem | null }) {
           width={1122}
           height={1503}
           fetchPriority="high"
-          className="hero-rise relative z-[5] mx-auto -mb-24 mt-6 w-[88%] max-w-md object-contain object-bottom lg:absolute lg:bottom-0 lg:right-[max(1%,calc(50vw_-_42rem))] lg:m-0 lg:h-[94%] lg:w-auto lg:max-w-[54%]"
+          className="hero-rise relative z-[5] mx-auto -mb-24 mt-6 w-[88%] max-w-md object-contain object-bottom lg:absolute lg:bottom-0 lg:right-[max(-3%,calc(50vw_-_44rem))] lg:m-0 lg:h-[94%] lg:w-auto lg:max-w-[54%]"
         />
       )}
 
@@ -113,7 +128,7 @@ export function Hero({ showreel }: { showreel: LightboxItem | null }) {
           type="button"
           onClick={() => setPlaying(0)}
           aria-label="Play a sample film"
-          className="absolute right-5 top-[21rem] z-20 cursor-pointer sm:right-12 lg:bottom-36 lg:right-[max(3rem,calc(50vw_-_39rem))] lg:top-auto"
+          className="absolute bottom-28 right-6 z-20 cursor-pointer sm:right-12 lg:bottom-36 lg:right-[max(3rem,calc(50vw_-_39rem))]"
         >
           <span className="play-pulse isolate grid size-20 place-items-center rounded-full">
             <span className="grid size-20 place-items-center rounded-full border-4 border-royal bg-lime text-ink transition-transform hover:scale-105">
@@ -131,7 +146,7 @@ export function Ticker() {
   const [paused, setPaused] = useState(false);
   return (
     <div className="relative z-20 -mt-10 h-24 overflow-x-clip lg:-mt-14 lg:h-28">
-      <div className="absolute inset-x-[-2%] top-2 rotate-[1.600deg] overflow-hidden bg-lime text-ink">
+      <div className="absolute inset-x-[-2%] top-2 rotate-[1.6deg] overflow-hidden bg-lime text-ink">
         <p className="sr-only">{TICKER.join(", ")}</p>
         <div
           aria-hidden="true"
@@ -141,7 +156,10 @@ export function Ticker() {
           {[0, 1].map((half) => (
             <div key={half} className="flex shrink-0">
               {[...TICKER, ...TICKER].map((text, i) => (
-                <span key={i} className="flex items-center whitespace-nowrap font-display text-2xl uppercase lg:text-4xl">
+                <span
+                  key={i}
+                  className="flex items-center whitespace-nowrap font-display text-2xl uppercase lg:text-4xl"
+                >
                   {text}
                   <Spark className="mx-6 size-5 lg:mx-8 lg:size-6" />
                 </span>
@@ -152,7 +170,7 @@ export function Ticker() {
         <Button
           variant="lime"
           size="icon"
-          className="absolute right-[3%] top-1/2 size-11 -translate-y-1/2 rounded-full border border-ink"
+          className="absolute inset-y-0 right-[2%] h-full w-14 rounded-none border-l-2 border-ink"
           aria-label={paused ? "Resume moving text" : "Pause moving text"}
           onClick={() => setPaused((p) => !p)}
         >
@@ -181,7 +199,9 @@ export function ServiceCards({ detailed = false }: { detailed?: boolean }) {
           >
             <div className={cn("grid flex-1 content-start gap-4", blue && "order-2 pt-6")}>
               <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
-                <h3 className="display text-2xl leading-[1.200] xl:text-[1.700rem]">{category.service_title}</h3>
+                <h3 className="display text-2xl leading-[1.2] xl:text-[1.7rem]">
+                  {category.service_title}
+                </h3>
                 <span className="grid size-12 place-items-center rounded-full bg-lime text-ink transition-transform duration-300 group-hover:rotate-45">
                   <ArrowUpRight className="size-6" aria-hidden="true" />
                 </span>
@@ -204,7 +224,7 @@ export function ServiceCards({ detailed = false }: { detailed?: boolean }) {
                   loading="lazy"
                   width={800}
                   height={600}
-                  className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="size-full object-cover object-[50%_22%] transition-transform duration-700 group-hover:scale-105"
                 />
               )}
             </div>
@@ -217,7 +237,7 @@ export function ServiceCards({ detailed = false }: { detailed?: boolean }) {
 
 export function Services() {
   return (
-    <section className="-mt-12 bg-charcoal pb-20 pt-24 text-chalk lg:pb-28 lg:pt-32">
+    <section className="-mt-20 bg-charcoal pb-20 pt-32 text-chalk lg:pb-28 lg:pt-40">
       <div className="shell">
         <div className="grid items-end gap-6 lg:grid-cols-[11rem_minmax(0,1fr)_auto]">
           <SectionTag className="self-start lg:pt-3">What I do</SectionTag>
@@ -240,9 +260,24 @@ export function Services() {
   );
 }
 
-const TILE_SPANS = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7", "lg:col-span-7", "lg:col-span-5"];
+const TILE_SPANS = [
+  "lg:col-span-7",
+  "lg:col-span-5",
+  "lg:col-span-5",
+  "lg:col-span-7",
+  "lg:col-span-7",
+  "lg:col-span-5",
+];
 
-export function CategoryTile({ category, number, className }: { category: Category; number: number; className?: string }) {
+export function CategoryTile({
+  category,
+  number,
+  className,
+}: {
+  category: Category;
+  number: number;
+  className?: string;
+}) {
   return (
     <Link
       to="/portfolio/$slug"
@@ -262,10 +297,16 @@ export function CategoryTile({ category, number, className }: { category: Catego
       )}
       <span className="absolute inset-0 bg-linear-to-t from-ink/90 via-ink/20 to-ink/40" />
       <span className="absolute inset-x-0 bottom-0 h-2 origin-left scale-x-0 bg-lime transition-transform duration-500 group-hover:scale-x-100" />
-      <span className="relative font-display text-xl text-lime">{String(number).padStart(2, "0")}</span>
+      <span className="relative font-display text-xl text-lime">
+        {String(number).padStart(2, "0")}
+      </span>
       <span className="relative block">
-        <span className="display block max-w-lg text-4xl leading-[1.120] lg:text-5xl">{category.title}</span>
-        <span className="mt-3 block max-w-md text-sm leading-relaxed text-chalk/90">{category.description}</span>
+        <span className="display block max-w-lg text-4xl leading-[1.120] lg:text-5xl">
+          {category.title}
+        </span>
+        <span className="mt-3 block max-w-md text-sm leading-relaxed text-chalk/90">
+          {category.description}
+        </span>
         <span className="mt-6 inline-flex h-12 items-center gap-2 bg-chalk px-6 font-display text-sm uppercase tracking-wide text-ink transition-colors group-hover:bg-lime">
           View projects <ArrowUpRight className="size-5" aria-hidden="true" />
         </span>
@@ -279,7 +320,12 @@ export function CategoryGrid() {
   return (
     <div className="grid gap-5 lg:grid-cols-12">
       {categories.map((category, i) => (
-        <CategoryTile key={category.id} category={category} number={i + 1} className={TILE_SPANS[i % 6] ?? ""} />
+        <CategoryTile
+          key={category.id}
+          category={category}
+          number={i + 1}
+          className={TILE_SPANS[i % 6] ?? ""}
+        />
       ))}
     </div>
   );
@@ -324,7 +370,7 @@ export function AboutSection({ page = false }: { page?: boolean }) {
   return (
     <section className="grain bg-paper pt-20 text-ink lg:pt-24">
       <div className="shell">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.050fr)_minmax(0,1fr)_minmax(0,0.800fr)] lg:gap-8">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.050fr)_minmax(0,1fr)_minmax(0,0.8fr)] lg:gap-8">
           <div className="lg:pb-16">
             <SectionTag className="[&>svg]:text-royal">Who I am</SectionTag>
             <Heading className="display mt-6 text-5xl xl:text-6xl">
@@ -340,7 +386,7 @@ export function AboutSection({ page = false }: { page?: boolean }) {
             )}
           </div>
           <div className="relative flex min-h-[26rem] items-end justify-center">
-            <div className="absolute inset-x-[10%] bottom-0 top-[14%] rounded-t-[2.500rem] border-[6px] border-b-0 border-lime bg-charcoal" />
+            <div className="absolute inset-x-[10%] bottom-0 top-[14%] rounded-t-[2.5rem] border-[6px] border-b-0 border-lime bg-charcoal" />
             {settings?.about_image_url && (
               <img
                 src={settings.about_image_url}
@@ -365,7 +411,10 @@ export function AboutSection({ page = false }: { page?: boolean }) {
         </div>
         <ul className="relative flex flex-wrap items-center justify-center gap-x-10 gap-y-6 rounded-t-3xl bg-charcoal px-8 py-9 text-chalk lg:justify-between">
           {CRAFT.map(({ label, Icon }) => (
-            <li key={label} className="flex flex-col items-center gap-2.5 font-display text-xs uppercase tracking-wide">
+            <li
+              key={label}
+              className="flex flex-col items-center gap-2.5 font-display text-xs uppercase tracking-wide"
+            >
               <Icon className="size-9 text-lime" strokeWidth={1.75} aria-hidden="true" />
               {label}
             </li>
@@ -377,10 +426,22 @@ export function AboutSection({ page = false }: { page?: boolean }) {
 }
 
 const STEPS = [
-  { title: "Understand the vision", text: "We talk through the day, the people and the feeling you want to keep." },
-  { title: "Plan the concept", text: "Locations, light, shot list and schedule come together before the camera does." },
-  { title: "Shoot & create", text: "Photo and film captured with care, then edited, graded and set to sound." },
-  { title: "Deliver the story", text: "Finished photographs and films, ready to share, print and watch again." },
+  {
+    title: "Understand the vision",
+    text: "We talk through the day, the people and the feeling you want to keep.",
+  },
+  {
+    title: "Plan the concept",
+    text: "Locations, light, shot list and schedule come together before the camera does.",
+  },
+  {
+    title: "Shoot & create",
+    text: "Photo and film captured with care, then edited, graded and set to sound.",
+  },
+  {
+    title: "Deliver the story",
+    text: "Finished photographs and films, ready to share, print and watch again.",
+  },
 ];
 
 export function Process() {
@@ -414,7 +475,15 @@ export function Process() {
   );
 }
 
-export function ProjectCard({ project, wide = false, eager = false }: { project: Project; wide?: boolean; eager?: boolean }) {
+export function ProjectCard({
+  project,
+  wide = false,
+  eager = false,
+}: {
+  project: Project;
+  wide?: boolean;
+  eager?: boolean;
+}) {
   const { categories } = useSite();
   const category = categories.find((c) => c.id === project.category_id);
   return (
@@ -423,7 +492,12 @@ export function ProjectCard({ project, wide = false, eager = false }: { project:
       params={{ slug: project.slug }}
       className="reveal group block focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-royal"
     >
-      <span className={cn("block overflow-hidden bg-charcoal", wide ? "aspect-[4/3] lg:aspect-[21/9]" : "aspect-[4/3]")}>
+      <span
+        className={cn(
+          "block overflow-hidden bg-charcoal",
+          wide ? "aspect-[4/3] lg:aspect-[21/9]" : "aspect-[4/3]",
+        )}
+      >
         {project.cover_url && (
           <img
             src={project.cover_url}
@@ -435,13 +509,16 @@ export function ProjectCard({ project, wide = false, eager = false }: { project:
       </span>
       <span className="mt-5 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-5">
         <span>
-          <span className={cn("display block", wide ? "text-3xl lg:text-5xl" : "text-3xl")}>{project.title}</span>
+          <span className={cn("display block", wide ? "text-3xl lg:text-5xl" : "text-3xl")}>
+            {project.title}
+          </span>
           <span className="mt-2 block text-sm text-current/75">
             {category?.title} / {project.year}
           </span>
         </span>
         <span className="inline-flex h-12 items-center gap-2 border border-royal bg-royal px-5 font-display text-sm uppercase tracking-wide text-chalk transition-colors group-hover:bg-lime group-hover:text-ink">
-          View <span className="hidden sm:inline">project</span> <ArrowUpRight className="size-5" aria-hidden="true" />
+          View <span className="hidden sm:inline">project</span>{" "}
+          <ArrowUpRight className="size-5" aria-hidden="true" />
         </span>
       </span>
     </Link>
@@ -481,7 +558,10 @@ export function Testimonials() {
           {testimonials.map((item, i) => (
             <figure
               key={item.id}
-              className={cn("reveal flex flex-col justify-between gap-10 p-7 text-chalk", i % 2 === 1 ? "bg-royal" : "bg-charcoal")}
+              className={cn(
+                "reveal flex flex-col justify-between gap-10 p-7 text-chalk",
+                i % 2 === 1 ? "bg-royal" : "bg-charcoal",
+              )}
             >
               <blockquote className="text-lg leading-relaxed">
                 <Spark className="mb-5 size-8 text-lime" />
@@ -499,7 +579,9 @@ export function Testimonials() {
                   />
                 )}
                 <span className="min-w-0">
-                  <span className="block font-display text-lg uppercase tracking-wide">{item.name}</span>
+                  <span className="block font-display text-lg uppercase tracking-wide">
+                    {item.name}
+                  </span>
                   <span className="block text-sm text-chalk/80">{item.project_category}</span>
                   {item.is_sample && (
                     <span className="mt-1.5 inline-block border border-lime px-2 py-0.5 text-xs text-lime">
@@ -517,21 +599,43 @@ export function Testimonials() {
 }
 
 /** Blue title band that opens every inner page. */
-export function PageBand({ title, text, children }: { title: string; text?: string; children?: React.ReactNode }) {
+export function PageBand({
+  title,
+  text,
+  children,
+}: {
+  title: string;
+  text?: string;
+  children?: React.ReactNode;
+}) {
   return (
     <section className="relative overflow-hidden bg-royal pb-14 pt-10 text-chalk lg:pb-20 lg:pt-16">
       <div className="shell relative">
-        <h1 className="display max-w-6xl text-6xl leading-[1.120] text-lime sm:text-7xl lg:text-9xl">{title}</h1>
-        {text && <p className="mt-5 max-w-xl text-base leading-relaxed text-chalk/90 lg:text-lg">{text}</p>}
+        <h1 className="display max-w-6xl text-6xl leading-[1.120] text-lime sm:text-7xl lg:text-9xl">
+          {title}
+        </h1>
+        {text && (
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-chalk/90 lg:text-lg">{text}</p>
+        )}
         {children}
       </div>
     </section>
   );
 }
 
-export function pickShowreel(videos: MediaItem[], showreelUrl: string | undefined): LightboxItem | null {
+export function pickShowreel(
+  videos: MediaItem[],
+  showreelUrl: string | undefined,
+): LightboxItem | null {
   if (showreelUrl) {
-    return { id: "showreel", kind: "video", title: "Showreel", description: "", url: showreelUrl, poster_url: null };
+    return {
+      id: "showreel",
+      kind: "video",
+      title: "Showreel",
+      description: "",
+      url: showreelUrl,
+      poster_url: null,
+    };
   }
   return videos[0] ?? null;
 }

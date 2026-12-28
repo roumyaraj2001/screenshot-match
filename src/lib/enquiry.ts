@@ -17,7 +17,10 @@ export const enquirySchema = z.object({
     .string()
     .trim()
     .max(30)
-    .refine((v) => v === "" || v.replace(/\D/g, "").length >= 7, "Please enter a full phone number"),
+    .refine(
+      (v) => v === "" || v.replace(/\D/g, "").length >= 7,
+      "Please enter a full phone number",
+    ),
   projectType: z.enum(PROJECT_TYPES, { error: "Please choose a project type" }),
   eventDate: z.union([z.literal(""), z.iso.date()]),
   message: z.string().trim().min(10, "Please add a few details about your project").max(4000),

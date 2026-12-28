@@ -8,7 +8,13 @@ import { Calendar } from "@/components/ui/calendar";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useSite } from "@/hooks/use-site";
 import { enquirySchema, PROJECT_TYPES } from "@/lib/enquiry";
@@ -17,7 +23,15 @@ import { whatsappLink } from "@/lib/links";
 import { WhatsappIcon } from "./marks";
 import { SocialLinks } from "./social-links";
 
-const EMPTY = { name: "", email: "", phone: "", projectType: "", eventDate: "", message: "", website: "" };
+const EMPTY = {
+  name: "",
+  email: "",
+  phone: "",
+  projectType: "",
+  eventDate: "",
+  message: "",
+  website: "",
+};
 type Field = keyof typeof EMPTY;
 
 const control =
@@ -80,7 +94,8 @@ export function ContactSection({ page = false }: { page?: boolean }) {
             Let's create something amazing.
           </Heading>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-chalk/90">
-            Have a wedding, event, brand campaign or creative project in mind? Let's bring your vision to life.
+            Have a wedding, event, brand campaign or creative project in mind? Let's bring your
+            vision to life.
           </p>
           {chat && (
             <Button asChild variant="onDark" size="site" className="mt-8 self-start">
@@ -93,16 +108,25 @@ export function ContactSection({ page = false }: { page?: boolean }) {
         </div>
 
         {status === "sent" ? (
-          <div role="status" className="flex min-h-96 flex-col items-start justify-center bg-charcoal p-8 lg:p-12">
+          <div
+            role="status"
+            className="flex min-h-96 flex-col items-start justify-center bg-charcoal p-8 lg:p-12"
+          >
             <CircleCheck className="size-14 text-lime" aria-hidden="true" />
             <p className="display mt-6 text-4xl">Enquiry sent.</p>
-            <p className="mt-3 text-chalk/85">Thank you. Your message and project details have reached me.</p>
+            <p className="mt-3 text-chalk/85">
+              Thank you. Your message and project details have reached me.
+            </p>
             <Button variant="onDark" size="site" className="mt-8" onClick={() => setStatus("idle")}>
               Send another
             </Button>
           </div>
         ) : (
-          <form onSubmit={submit} noValidate className="relative grid gap-5 bg-charcoal p-6 sm:grid-cols-2 sm:p-8 lg:p-10">
+          <form
+            onSubmit={submit}
+            noValidate
+            className="relative grid gap-5 bg-charcoal p-6 sm:grid-cols-2 sm:p-8 lg:p-10"
+          >
             <FormField id="name" label="Name" error={errors.name}>
               <Input
                 id="enquiry-name"
@@ -136,8 +160,15 @@ export function ContactSection({ page = false }: { page?: boolean }) {
               />
             </FormField>
             <FormField id="projectType" label="Event / project type" error={errors.projectType}>
-              <Select value={values.projectType} onValueChange={(value) => set("projectType", value)}>
-                <SelectTrigger id="enquiry-projectType" className={control} {...describe("projectType")}>
+              <Select
+                value={values.projectType}
+                onValueChange={(value) => set("projectType", value)}
+              >
+                <SelectTrigger
+                  id="enquiry-projectType"
+                  className={`${control} data-[placeholder]:text-chalk/75 [&>svg]:text-lime [&>svg]:opacity-100`}
+                  {...describe("projectType")}
+                >
                   <SelectValue placeholder="Choose one" />
                 </SelectTrigger>
                 <SelectContent>
@@ -158,7 +189,9 @@ export function ContactSection({ page = false }: { page?: boolean }) {
                     variant="onDark"
                     className="h-12 justify-between rounded-none border-chalk/40 px-3 text-base font-normal"
                   >
-                    {values.eventDate ? format(parseISO(values.eventDate), "d MMMM yyyy") : "Pick a date"}
+                    {values.eventDate
+                      ? format(parseISO(values.eventDate), "d MMMM yyyy")
+                      : "Pick a date"}
                     <CalendarDays className="text-lime" aria-hidden="true" />
                   </Button>
                 </PopoverTrigger>
@@ -197,13 +230,20 @@ export function ContactSection({ page = false }: { page?: boolean }) {
               />
             </div>
             <div className="sm:col-span-2">
-              <Button type="submit" variant="lime" size="site" className="w-full" disabled={status === "sending"}>
+              <Button
+                type="submit"
+                variant="lime"
+                size="site"
+                className="w-full"
+                disabled={status === "sending"}
+              >
                 {status === "sending" && <LoaderCircle className="animate-spin" />}
                 {status === "sending" ? "Sending" : "Send enquiry"}
               </Button>
               {status === "failed" && (
                 <p role="alert" className="mt-4 border-l-4 border-lime pl-3 text-sm">
-                  Your enquiry was not sent. Your details are still here, so please try again or use WhatsApp.
+                  Your enquiry was not sent. Your details are still here, so please try again or use
+                  WhatsApp.
                 </p>
               )}
             </div>
