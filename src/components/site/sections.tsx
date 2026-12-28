@@ -119,7 +119,7 @@ export function Hero({ showreel }: { showreel: LightboxItem | null }) {
           width={1122}
           height={1503}
           fetchPriority="high"
-          className="hero-rise relative z-[5] mx-auto -mb-24 mt-6 w-[88%] max-w-md object-contain object-bottom lg:absolute lg:bottom-0 lg:right-[max(-3%,calc(50vw_-_44rem))] lg:m-0 lg:h-[94%] lg:w-auto lg:max-w-[54%]"
+          className="hero-rise relative z-[5] mx-auto -mb-24 mt-6 w-[88%] max-w-md object-contain object-bottom lg:absolute lg:bottom-0 lg:left-[calc(max(3rem,50vw_-_39rem)_+_11.5rem_+_var(--hero-big)*2.7)] lg:m-0 lg:h-[94%] lg:w-auto lg:max-w-[54%]"
         />
       )}
 
