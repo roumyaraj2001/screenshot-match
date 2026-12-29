@@ -63,9 +63,10 @@ function CategoryPage() {
     { key: "photos", label: "Photographs" },
     { key: "films", label: "Films" },
   ] as const;
-  const mode = show === "photos" || show === "films" ? show : undefined;
-  const items = media.filter((m) => !mode || m.kind === (mode === "films" ? "video" : "photo"));
   const mixed = media.some((m) => m.kind === "video") && media.some((m) => m.kind === "photo");
+  // A gallery holding only one kind has no filter to switch, so it always shows everything.
+  const mode = mixed && (show === "photos" || show === "films") ? show : undefined;
+  const items = media.filter((m) => !mode || m.kind === (mode === "films" ? "video" : "photo"));
 
   return (
     <main>
