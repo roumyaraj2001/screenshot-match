@@ -8,8 +8,49 @@ import { FeaturedProjects, PageBand } from "@/components/site/sections";
 import { Button } from "@/components/ui/button";
 import { useSite } from "@/hooks/use-site";
 import { photoLabel, videoLabel } from "@/lib/category-labels";
-import { getMedia, type MediaItem } from "@/lib/site.functions";
+import { embedUrl, youtubeThumbnail } from "@/lib/links";
+import { getMedia, type Category, type MediaItem } from "@/lib/site.functions";
 import { cn } from "@/lib/utils";
+
+const EXTRA_PORTFOLIO_VIDEOS = [
+  {
+    id: "local-video-41TRZ0xMSmg",
+    categorySlug: "weddings",
+    title: "Sneha & Deep | Cinematic Wedding Film 2026 | Cosmic Production",
+    url: "https://youtu.be/41TRZ0xMSmg?si=5saquV3daGKg1acn",
+    posterUrl: "https://i.ytimg.com/vi/41TRZ0xMSmg/maxresdefault.jpg",
+    createdAt: "2026-12-29T00:00:00Z",
+  },
+] as const;
+
+function withExtraVideos(media: MediaItem[], categories: Category[]): MediaItem[] {
+  const existingEmbeds = new Set(
+    media.map((m) => (m.kind === "video" ? embedUrl(m.url) : null)).filter(Boolean),
+  );
+  const extras: MediaItem[] = [];
+  for (const video of EXTRA_PORTFOLIO_VIDEOS) {
+    const embed = embedUrl(video.url);
+    if (embed && existingEmbeds.has(embed)) continue;
+    const category = categories.find((c) => c.slug === video.categorySlug);
+    if (!category) continue;
+    extras.push({
+      id: video.id,
+      category_id: category.id,
+      project_id: null,
+      kind: "video",
+      title: video.title,
+      description: "",
+      url: video.url,
+      thumb_url: null,
+      poster_url: video.posterUrl ?? youtubeThumbnail(video.url),
+      width: 1280,
+      height: 720,
+      sort_order: -1,
+      created_at: video.createdAt,
+    });
+  }
+  return extras.length > 0 ? [...extras, ...media] : media;
+}
 
 const TITLE = "Portfolio | Photos & Videos by Roumyaraj Chanda";
 const DESCRIPTION =
@@ -77,7 +118,10 @@ function MediaSection({
   const photo = kind === "photo";
   const name = photo ? "photos" : "videos";
   const param = photo ? "photos" : "category";
-  const all = useMemo(() => media.filter((m) => m.kind === kind), [media, kind]);
+  const all = useMemo(() => {
+    const source = kind === "video" ? withExtraVideos(media, categories) : media;
+    return source.filter((m) => m.kind === kind);
+  }, [media, categories, kind]);
   const active = categories.find((c) => c.slug === selected);
   const items = useMemo(
     () => (active ? all.filter((m) => m.category_id === active.id) : all),
