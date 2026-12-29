@@ -272,19 +272,16 @@ const TILE_SPANS = [
 export function CategoryTile({
   category,
   number,
-  photosOnly = false,
   className,
 }: {
   category: Category;
   number: number;
-  photosOnly?: boolean;
   className?: string;
 }) {
   return (
     <Link
       to="/portfolio/$slug"
       params={{ slug: category.slug }}
-      search={photosOnly ? { show: "photos" } : {}}
       className={cn(
         "reveal group relative flex min-h-[26rem] flex-col justify-between overflow-hidden bg-charcoal p-6 text-chalk focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-royal lg:min-h-[32rem] lg:p-8",
         className,
@@ -311,15 +308,14 @@ export function CategoryTile({
           {category.description}
         </span>
         <span className="mt-6 inline-flex h-12 items-center gap-2 bg-chalk px-6 font-display text-sm uppercase tracking-wide text-ink transition-colors group-hover:bg-lime">
-          {photosOnly ? "View photos" : "View projects"}{" "}
-          <ArrowUpRight className="size-5" aria-hidden="true" />
+          View projects <ArrowUpRight className="size-5" aria-hidden="true" />
         </span>
       </span>
     </Link>
   );
 }
 
-export function CategoryGrid({ photosOnly = false }: { photosOnly?: boolean }) {
+export function CategoryGrid() {
   const { categories } = useSite();
   return (
     <div className="grid gap-5 lg:grid-cols-12">
@@ -328,7 +324,6 @@ export function CategoryGrid({ photosOnly = false }: { photosOnly?: boolean }) {
           key={category.id}
           category={category}
           number={i + 1}
-          photosOnly={photosOnly}
           className={TILE_SPANS[i % 6] ?? ""}
         />
       ))}

@@ -26,6 +26,7 @@ function watchWidth(onChange: () => void) {
   return () => window.removeEventListener("resize", onChange);
 }
 const columnCount = () => (window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1);
+const denseColumnCount = () => (window.innerWidth >= 768 ? 3 : 2);
 
 function frame(item: MediaItem) {
   const video = item.kind === "video";
@@ -33,12 +34,21 @@ function frame(item: MediaItem) {
 }
 
 /** Masonry wall of photos and films that opens full screen. */
-export function Gallery({ items, emptyText }: { items: MediaItem[]; emptyText: string }) {
+export function Gallery({
+  items,
+  emptyText,
+  dense = false,
+}: {
+  items: MediaItem[];
+  emptyText: string;
+  /** Two columns on phones and three on tablets, for long walls of photos. */
+  dense?: boolean;
+}) {
   const [index, setIndex] = useState<number | null>(null);
   const [shown, setShown] = useState(BATCH);
 
   // The server does not know the screen width: it sends plain CSS columns, balanced after load.
-  const count = useSyncExternalStore(watchWidth, columnCount, () => 0);
+  const count = useSyncExternalStore(watchWidth, dense ? denseColumnCount : columnCount, () => 0);
   const columns = useMemo(() => {
     const visible = items.slice(0, shown).map((item, position) => ({ item, position }));
     if (count === 0) return [visible];
@@ -68,9 +78,11 @@ export function Gallery({ items, emptyText }: { items: MediaItem[]; emptyText: s
   return (
     <>
       <div
-        className={
-          count === 0 ? "columns-1 gap-4 sm:columns-2 lg:columns-3" : "flex items-start gap-4"
-        }
+        className={cn(
+          dense ? "gap-2 sm:gap-4" : "gap-4",
+          count > 0 && "flex items-start",
+          count === 0 && (dense ? "columns-2 md:columns-3" : "columns-1 sm:columns-2 lg:columns-3"),
+        )}
       >
         {columns.map((entries, column) => (
           <div key={column} className={count === 0 ? "contents" : "min-w-0 flex-1"}>
@@ -83,7 +95,10 @@ export function Gallery({ items, emptyText }: { items: MediaItem[]; emptyText: s
                   type="button"
                   onClick={() => setIndex(position)}
                   aria-label={`${item.kind === "video" ? "Play" : "View"} ${item.title || "untitled work"}`}
-                  className="group relative mb-4 block w-full cursor-pointer break-inside-avoid overflow-hidden bg-charcoal text-left focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-royal"
+                  className={cn(
+                    "group relative block w-full cursor-pointer break-inside-avoid overflow-hidden bg-charcoal text-left focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-royal",
+                    dense ? "mb-2 sm:mb-4" : "mb-4",
+                  )}
                 >
                   {still ? (
                     <img
@@ -100,7 +115,15 @@ export function Gallery({ items, emptyText }: { items: MediaItem[]; emptyText: s
                   )}
                   {item.kind === "video" && <PlayBadge className="absolute inset-0 m-auto" />}
                   {item.title && (
-                    <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent px-5 pb-4 pt-14 font-display text-lg uppercase tracking-wide text-chalk transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
+                    <span
+                      className={cn(
+                        // Touch screens cannot hover, so titles hide only where a mouse can reveal them.
+                        "absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent font-display uppercase tracking-wide text-chalk transition-opacity duration-300 [@media(hover:hover)]:opacity-0 group-hover:opacity-100! group-focus-visible:opacity-100!",
+                        dense
+                          ? "px-3 pb-2.5 pt-10 text-sm lg:px-5 lg:pb-4 lg:text-lg"
+                          : "px-5 pb-4 pt-14 text-lg",
+                      )}
+                    >
                       {item.title}
                     </span>
                   )}
